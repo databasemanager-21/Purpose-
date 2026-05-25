@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forever Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+    linear-gradient(135deg,#ff4f8b,#ff6fa5,#ff8cc5,#ff4f8b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+#loader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ff4f8b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    flex-direction:column;
+    color:white;
+    font-size:35px;
+    font-weight:600;
+    gap:20px;
+}
+
+.loader-heart{
+    font-size:70px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-100px;
+    color:rgba(255,255,255,0.3);
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-1200px) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:35px;
+    padding:35px;
+    overflow:hidden;
+    box-shadow:0 15px 50px rgba(0,0,0,0.35);
+}
+
+/* =========================
+   GLOW EFFECT
+========================= */
+
+.glow{
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    filter:blur(100px);
+    animation:moveGlow 6s infinite alternate;
+}
+
+.glow1{
+    top:-80px;
+    left:-80px;
+}
+
+.glow2{
+    bottom:-80px;
+    right:-80px;
+}
+
+@keyframes moveGlow{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(60px,40px);
+    }
+
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.title{
+    text-align:center;
+    color:white;
+    font-family:'Great Vibes',cursive;
+    font-size:65px;
+    margin-bottom:30px;
+    text-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.inputs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.inputs input{
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    outline:none;
+    font-size:18px;
+    background:rgba(255,255,255,0.92);
+    color:#ff2b72;
+    font-weight:600;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:white;
+    color:#ff2b72;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+    margin-bottom:30px;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 25px rgba(255,255,255,0.7);
+}
+
+/* =========================
+   LETTER BOX
+========================= */
+
+.letter-box{
+    background:rgba(255,255,255,0.12);
+    border-radius:28px;
+    padding:35px;
+    min-height:350px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.typing{
+    white-space:pre-wrap;
+    font-size:22px;
+    line-height:2;
+    border-right:3px solid white;
+    animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        border-color:transparent;
+    }
+
+}
+
+/* =========================
+   SIGNATURE
+========================= */
+
+.signature{
+    margin-top:35px;
+    text-align:right;
+    font-size:42px;
+    font-family:'Great Vibes',cursive;
+    color:white;
+    animation:glowText 2s infinite alternate;
+}
+
+@keyframes glowText{
+
+    from{
+        text-shadow:0 0 10px white;
+    }
+
+    to{
+        text-shadow:0 0 25px #ff2b72;
+    }
+
+}
+
+/* =========================
+   LOVE METER
+========================= */
+
+.love-meter{
+    margin-top:25px;
+    text-align:center;
+    color:white;
+    font-size:24px;
+    font-weight:600;
+}
+
+/* =========================
+   QUOTES
+========================= */
+
+.quote{
+    position:absolute;
+    color:rgba(255,255,255,0.06);
+    font-size:90px;
+    font-weight:700;
+    pointer-events:none;
+}
+
+.quote1{
+    top:5%;
+    left:3%;
+}
+
+.quote2{
+    bottom:5%;
+    right:3%;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    body{
+        align-items:flex-start;
+        padding:12px;
+    }
+
+    .container{
+        padding:22px;
+        border-radius:25px;
+    }
+
+    .title{
+        font-size:42px;
+        line-height:1.2;
+    }
+
+    .inputs{
+        grid-template-columns:1fr;
+    }
+
+    .inputs input{
+        font-size:16px;
+        padding:16px;
+    }
+
+    button{
+        font-size:18px;
+        padding:16px;
+    }
+
+    .letter-box{
+        padding:22px;
+    }
+
+    .typing{
+        font-size:17px;
+        line-height:1.9;
+    }
+
+    .signature{
+        font-size:34px;
+    }
+
+    .quote{
+        font-size:40px;
+    }
+
+}
+
+/* =========================
+   HEART BURST
+========================= */
+
+.burst-heart{
+    position:fixed;
+    color:white;
+    font-size:25px;
+    z-index:9999;
+    transition:1s;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     LOADER
+========================= -->
+
+<div id="loader">
+
+    <div class="loader-heart">❤️</div>
+
+    Loading Love...
+
+</div>
+
+<!-- =========================
+     BACKGROUND MUSIC
+========================= -->
+
+<audio id="bgMusic" loop>
+
+    <source src="Apna bana le Piaa.mp3" type="audio/mp3">
+
+</audio>
+
+<!-- =========================
+     FLOATING HEARTS
+========================= -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- =========================
+     QUOTES
+========================= -->
+
+<div class="quote quote1">LOVE</div>
+
+<div class="quote quote2">FOREVER</div>
+
+<!-- =========================
+     MAIN CONTAINER
+========================= -->
+
+<div class="container">
+
+    <div class="glow glow1"></div>
+
+    <div class="glow glow2"></div>
+
+    <h1 class="title">💌 Forever Love 💌</h1>
+
+    <!-- INPUTS -->
+
+    <div class="inputs">
+
+        <input type="text" id="girlName" placeholder="Enter Her Name">
+
+        <input type="text" id="boyName" placeholder="Enter Your Name">
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <button onclick="generateLetter(); explodeHearts();">
+
+        Generate Love Letter ✨
+
+    </button>
+
+    <!-- LETTER -->
+
+    <div class="letter-box">
+
+        <div id="typingText" class="typing"></div>
+
+        <div id="signature" class="signature"></div>
+
+        <div id="loveMeter" class="love-meter"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   LOADER
+========================= */
+
+window.onload = ()=>{
+
+    setTimeout(()=>{
+
+        document.getElementById("loader").style.display = "none";
+
+    },2000);
+
+}
+
+/* =========================
+   BACKGROUND MUSIC
+========================= */
+
+document.body.addEventListener("click", function(){
+
+    const music = document.getElementById("bgMusic");
+
+    music.play();
+
+}, { once:true });
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart(){
+
+    const heart = document.createElement("span");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize = (Math.random()*30+15) + "px";
+
+    heart.style.animationDuration = (Math.random()*5+6) + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },12000);
+
+}
+
+setInterval(createHeart,250);
+
+/* =========================
+   HEART EXPLOSION
+========================= */
+
+function explodeHearts(){
+
+    for(let i=0;i<25;i++){
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("burst-heart");
+
+        heart.innerHTML = "❤";
+
+        heart.style.left = "50%";
+
+        heart.style.top = "50%";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.style.transform =
+            `translate(${Math.random()*700-350}px,
+            ${Math.random()*700-350}px)
+            scale(0)`;
+
+            heart.style.opacity = "0";
+
+        },10);
+
+        setTimeout(()=>{
+
+            heart.remove();
+
+        },1000);
+
+    }
+
+}
+
+/* =========================
+   LOVE LETTER
+========================= */
+
+function generateLetter(){
+
+    const girl = document.getElementById("girlName").value.trim();
+
+    const boy = document.getElementById("boyName").value.trim();
+
+    if(girl === "" || boy === ""){
+
+        alert("Please enter both names ❤️");
+
+        return;
+
+    }
+
+    const letter = `Dear ${girl},
+
+From the moment you entered my life,
+everything started feeling more beautiful.
+
+Your smile feels like sunshine after rain,
+your voice feels like peace to my heart,
+and your love feels like magic.
+
+You are not just someone I love...
+you are the feeling my heart never wants to lose.
+
+Every moment with you becomes special,
+every memory with you becomes priceless,
+and every heartbeat of mine whispers your name.
+
+If forever exists,
+I want it with you.
+
+No matter how hard life becomes,
+my heart will always choose you,
+again and again.
+
+I love you endlessly ❤️
+
+Forever Yours,
+${boy}`;
+
+    const typingText = document.getElementById("typingText");
+
+    const signature = document.getElementById("signature");
+
+    const loveMeter = document.getElementById("loveMeter");
+
+    typingText.innerHTML = "";
+
+    signature.innerHTML = "";
+
+    loveMeter.innerHTML = "";
+
+    let i = 0;
+
+    const typing = setInterval(()=>{
+
+        typingText.innerHTML += letter.charAt(i);
+
+        i++;
+
+        if(i >= letter.length){
+
+            clearInterval(typing);
+
+            signature.innerHTML = `❤️ ${boy}`;
+
+            let love = Math.floor(Math.random()*10)+90;
+
+            loveMeter.innerHTML = `${love}% Love Matched ❤️`;
+
+        }
+
+    },28);
+
+}
+
+</script>
+
+</body>
+</html>
